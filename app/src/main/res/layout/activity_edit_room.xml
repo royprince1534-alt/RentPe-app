@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="#F4F4F9">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Edit Room Details"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="#333333"
+        android:layout_marginBottom="20dp"
+        android:gravity="center"/>
+
+    <EditText
+        android:id="@+id/etEditRent"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:hint="Rent (e.g. 5000)"
+        android:inputType="number"
+        android:background="#FFFFFF"
+        android:padding="10dp"
+        android:elevation="2dp"
+        android:layout_marginBottom="15dp"/>
+
+    <EditText
+        android:id="@+id/etEditAddress"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:hint="Address"
+        android:background="#FFFFFF"
+        android:padding="10dp"
+        android:elevation="2dp"
+        android:layout_marginBottom="15dp"/>
+
+    <EditText
+        android:id="@+id/etEditDesc"
+        android:layout_width="match_parent"
+        android:layout_height="100dp"
+        android:hint="Facilities / Description"
+        android:gravity="top"
+        android:background="#FFFFFF"
+        android:padding="10dp"
+        android:elevation="2dp"
+        android:layout_marginBottom="20dp"/>
+
+    <Button
+        android:id="@+id/btnUpdateRoom"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="Update Room"
+        android:backgroundTint="#4CAF50"
+        android:textColor="#FFFFFF"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:elevation="4dp"/>
+
+</LinearLayout>

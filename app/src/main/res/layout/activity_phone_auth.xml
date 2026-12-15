@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:gravity="center"
+    android:background="#F4F4F9">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Phone Number Verification"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="#2E7D32"
+        android:gravity="center"
+        android:layout_marginBottom="30dp"/>
+
+    <!-- Phone Number Input -->
+    <EditText
+        android:id="@+id/etPhone"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:hint="Enter Phone (e.g. +919876543210)"
+        android:inputType="phone"
+        android:background="#FFFFFF"
+        android:paddingHorizontal="15dp"
+        android:layout_marginBottom="15dp"/>
+
+    <!-- Send OTP Button -->
+    <Button
+        android:id="@+id/btnSendOtp"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="Send OTP"
+        android:backgroundTint="#1A73E8"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:layout_marginBottom="25dp"/>
+
+    <!-- OTP Input (Initially Hidden) -->
+    <EditText
+        android:id="@+id/etOtp"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:hint="Enter 6-digit OTP"
+        android:inputType="number"
+        android:background="#FFFFFF"
+        android:paddingHorizontal="15dp"
+        android:layout_marginBottom="15dp"
+        android:visibility="gone"/>
+
+    <!-- Verify OTP Button (Initially Hidden) -->
+    <Button
+        android:id="@+id/btnVerifyOtp"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="Verify OTP &amp; Login"
+        android:backgroundTint="#2E7D32"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:visibility="gone"/>
+
+</LinearLayout>

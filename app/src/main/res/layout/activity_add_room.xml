@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="20dp">
+
+            <TextView
+                android:id="@+id/btnBackAddRoom"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="←"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:textColor="#1A73E8"
+                android:paddingEnd="15dp"
+                android:paddingVertical="5dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Post New Room"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:textColor="#1A73E8" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnSelectPhoto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📷 Select Room Photo"
+            android:backgroundTint="#FF9800"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="10dp"/>
+
+        <ImageView
+            android:id="@+id/ivRoomPhoto"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:background="#F1F3F4"
+            android:scaleType="centerCrop"
+            android:layout_marginBottom="20dp"
+            android:visibility="gone" /> <EditText
+        android:id="@+id/etRent"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:hint="Rent Amount (e.g. 4000)"
+        android:inputType="number"
+        android:background="#F1F3F4"
+        android:padding="10dp"
+        android:layout_marginBottom="15dp"/>
+
+        <EditText
+            android:id="@+id/etAddress"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Address (Gali No / Area)"
+            android:inputType="text"
+            android:background="#F1F3F4"
+            android:padding="10dp"
+            android:layout_marginBottom="15dp"/>
+
+        <EditText
+            android:id="@+id/etDesc"
+            android:layout_width="match_parent"
+            android:layout_height="100dp"
+            android:hint="Facilities (e.g. 24h Water, Separate Meter)"
+            android:gravity="top"
+            android:background="#F1F3F4"
+            android:padding="10dp"
+            android:layout_marginBottom="20dp"/>
+
+        <Button
+            android:id="@+id/submitBtn"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="Post Room Advertisement"
+            android:backgroundTint="#1A73E8"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold"/>
+
+    </LinearLayout>
+</ScrollView>
