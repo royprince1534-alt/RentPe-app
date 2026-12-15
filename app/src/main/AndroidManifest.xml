@@ -17,7 +17,7 @@
             android:name=".PhoneAuthActivity"
             android:exported="false" />
         <activity
-            android:name=".SavedRoomActivity"
+            android:name=".SavedRoomsActivity"
             android:exported="false" />
         <activity
             android:name=".EditRoomActivity"

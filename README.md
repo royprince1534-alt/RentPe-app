@@ -20,7 +20,7 @@
 | `RoomDetailActivity` | `activity_room_detail.xml` | Displays rent, address, facilities/description, and poster email; provides **Call** (`ACTION_DIAL`) and **WhatsApp** contact buttons, plus owner-only **Edit Details** and **Delete Room** actions when `postedBy` matches the signed-in user's email. |
 | `EditRoomActivity` | `activity_edit_room.xml` | Allows room owners to update `rent`, `address`, and `description` on an existing Firestore `Rooms` document. |
 | `ProfileActivity` | `activity_profile.xml` | Displays the signed-in user's email, lists rooms posted by the current user (`Rooms` filtered by `postedBy`), and links to `SavedRoomsActivity`. |
-| `SavedRoomsActivity` | `activity_saved_rooms.xml` | Displays the user's wishlisted rooms queried from Firestore `SavedRooms` (`whereEqualTo("userEmail", ...)`). *(Note: `AndroidManifest.xml` currently declares `.SavedRoomActivity`—verify the manifest entry if launching `SavedRoomsActivity` directly.)* |
+| `SavedRoomsActivity` | `activity_saved_rooms.xml` | Displays the user's wishlisted rooms queried from Firestore `SavedRooms` (`whereEqualTo("userEmail", ...)`). |
 | `PhoneAuthActivity` | `activity_phone_auth.xml` | Firebase Phone OTP verification flow (`PhoneAuthProvider.verifyPhoneNumber`, OTP input, and sign-in to `HomeActivity`). *(Implemented activity; not yet linked from login/signup UI.)* |
 
 ---
