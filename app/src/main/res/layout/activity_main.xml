@@ -59,6 +59,16 @@
         android:textColor="#FFFFFF"
         android:textStyle="bold"/>
 
+    <Button
+        android:id="@+id/btnGoogleSignIn"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="Sign in with Google"
+        android:backgroundTint="#DB4437"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:layout_marginTop="12dp"/>
+
     <TextView
         android:id="@+id/tvRegisterLink"
         android:layout_width="wrap_content"

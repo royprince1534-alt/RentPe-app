@@ -1,4 +1,5 @@
 package com.example.rentpe;
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.InputType;
 import android.view.View;
@@ -8,6 +9,8 @@ import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -23,9 +26,11 @@ public class SignupActivity extends AppCompatActivity {
     EditText etName, etPhone, etPassword;
     TextView tvSuggestPassword, btnBackSignup;
     RadioGroup roleGroup;
-    Button signupBtn;
+    Button signupBtn, btnGoogleSignIn;
 
     FirebaseAuth mAuth;
+    GoogleSignInHelper googleSignInHelper;
+    ActivityResultLauncher<Intent> googleSignInLauncher;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,6 +38,11 @@ public class SignupActivity extends AppCompatActivity {
         setContentView(R.layout.activity_signup);
 
         mAuth = FirebaseAuth.getInstance();
+        googleSignInHelper = new GoogleSignInHelper(this, mAuth);
+        googleSignInLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> googleSignInHelper.handleSignInResult(result)
+        );
 
         etName = findViewById(R.id.etName);
         etPhone = findViewById(R.id.etPhone);
@@ -40,7 +50,15 @@ public class SignupActivity extends AppCompatActivity {
         tvSuggestPassword = findViewById(R.id.tvSuggestPassword);
         roleGroup = findViewById(R.id.roleGroup);
         signupBtn = findViewById(R.id.signupBtn);
+        btnGoogleSignIn = findViewById(R.id.btnGoogleSignIn);
         btnBackSignup = findViewById(R.id.btnBackSignup); // Naya Back Button
+
+        btnGoogleSignIn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                googleSignInLauncher.launch(googleSignInHelper.getSignInIntent());
+            }
+        });
 
         // Back button par click
         btnBackSignup.setOnClickListener(new View.OnClickListener() {

@@ -6,6 +6,8 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -18,11 +20,13 @@ import com.google.firebase.auth.FirebaseAuth;
 public class MainActivity extends AppCompatActivity {
 
     EditText phoneNumberInput, passwordInput;
-    Button loginBtn;
+    Button loginBtn, btnGoogleSignIn;
     TextView tvRegisterLink;
 
     // Firebase Auth ka variable
     FirebaseAuth mAuth;
+    GoogleSignInHelper googleSignInHelper;
+    ActivityResultLauncher<Intent> googleSignInLauncher;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,11 +35,24 @@ public class MainActivity extends AppCompatActivity {
 
         // Firebase initialize kiya
         mAuth = FirebaseAuth.getInstance();
+        googleSignInHelper = new GoogleSignInHelper(this, mAuth);
+        googleSignInLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> googleSignInHelper.handleSignInResult(result)
+        );
 
         phoneNumberInput = findViewById(R.id.phoneNumberInput);
         passwordInput = findViewById(R.id.passwordInput);
         loginBtn = findViewById(R.id.loginBtn);
+        btnGoogleSignIn = findViewById(R.id.btnGoogleSignIn);
         tvRegisterLink = findViewById(R.id.tvRegisterLink);
+
+        btnGoogleSignIn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                googleSignInLauncher.launch(googleSignInHelper.getSignInIntent());
+            }
+        });
 
         // 1. Login Button par click hone par
         loginBtn.setOnClickListener(new View.OnClickListener() {

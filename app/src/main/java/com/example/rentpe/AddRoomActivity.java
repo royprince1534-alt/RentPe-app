@@ -1,4 +1,5 @@
 package com.example.rentpe;
+
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.net.Uri;
@@ -47,8 +48,8 @@ public class AddRoomActivity extends AppCompatActivity {
 
     Bitmap bitmap = null; // Photo ko save rakhne ke liye
 
-    // 👇 YAHAN APNI IMGBB KI API KEY PASTE KARNA 👇
-    String imgbbApiKey = "1b1ad5239ad05efac5259f5b3ba5fe01";
+    // API key local.properties se BuildConfig ke through aayegi
+    String imgbbApiKey = BuildConfig.IMGBB_KEY;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -197,3 +198,4 @@ public class AddRoomActivity extends AppCompatActivity {
                 });
     }
 }
+
